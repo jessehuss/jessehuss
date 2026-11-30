@@ -509,6 +509,15 @@ a.work-card:hover {
   color: var(--accent);
 }
 
+.badge--private {
+  background: var(--bg-deep);
+  color: var(--ink-muted);
+}
+
+.lead--muted {
+  font-size: 1.05rem;
+}
+
 .badge--progress {
   background: var(--warn-soft);
   color: var(--warn-ink);
