@@ -5,14 +5,16 @@ import { projects } from '../content/site';
 
 <BaseLayout
   title="Work"
-  description="Selected projects: ScriptureShelf, Huss Consulting Group, and Wager."
+  description="Apps I have built and run: Cake & Beer, Wager, SundayStack, Ours, ScriptureShelf, and Huss Consulting Group."
   path="/work"
 >
   <div class="prose reveal">
     <h1>Work</h1>
     <p>
-      A short list of things I am building or running — with the real products,
-      not filler case studies.
+      Apps I have designed, built and still run, for my soccer club, my golf
+      group, our Sunday poker game, our household, and anyone reading the Bible.
+      These are the real products, not filler case studies. Private apps are
+      invite-only, so they are shown here with demo data instead of a link.
     </p>
   </div>
 
@@ -22,8 +24,9 @@ import { projects } from '../content/site';
         const host = project.href
           ? new URL(project.href).host.replace(/^www\./, '')
           : '';
-        const delay =
-          i === 1 ? 'reveal-delay-1' : i === 2 ? 'reveal-delay-2' : '';
+        const delay = i === 1 ? 'reveal-delay-1' : i === 2 ? 'reveal-delay-2' : '';
+        const badgeClass =
+          project.status === 'in-progress' ? 'badge--progress' : project.status === 'private' ? 'badge--private' : '';
         return (
           <article class={`case reveal ${delay}`}>
             <div class="case__media">
@@ -32,7 +35,7 @@ import { projects } from '../content/site';
                   <span class="browser-chrome__dot" />
                   <span class="browser-chrome__dot" />
                   <span class="browser-chrome__dot" />
-                  <span class="browser-chrome__url">{host || 'Local preview'}</span>
+                  <span class="browser-chrome__url">{host || project.hostLabel || 'Private app'}</span>
                 </div>
                 <img
                   class="browser-chrome__shot"
@@ -59,7 +62,7 @@ import { projects } from '../content/site';
                 </div>
               </div>
               <span
-                class={`badge ${project.status === 'in-progress' ? 'badge--progress' : ''}`}
+                class={`badge ${badgeClass}`}
                 style="align-self: flex-start;"
               >
                 {project.statusLabel}
