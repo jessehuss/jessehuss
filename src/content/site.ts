@@ -78,14 +78,13 @@ export const projects: Project[] = [
     id: 'wager',
     name: 'Wager',
     // EDIT
-    summary: 'A private scorebook for friendly bets in my golf group: who bet what, who won, and who owes whom.',
+    summary: 'A scorebook for friendly bets, started for my golf group: who bet what, who won, and who owes whom.',
     // EDIT
     description:
-      'Wager keeps the record for a group of golfers who like a little something on the round: head-to-head bets, Nassaus, team and points games, round summaries, settle-up between each pair of players, season stats and titles, bet editing with a change history, and push notifications. It never takes bets or moves money.',
-    href: null,
-    hostLabel: 'Private app',
-    status: 'private',
-    statusLabel: PRIVATE_LABEL,
+      'Wager keeps the record for a group of golfers who like a little something on the round: head-to-head bets, Nassaus, team and points games, round summaries, settle-up between each pair of players, season stats and titles, bet editing with a change history, and push notifications. It is open to anyone now, so you can sign up with a Google account and bring your own group. It never takes bets or moves money.',
+    href: 'https://wager.jessehuss.com',
+    status: 'live',
+    statusLabel: 'Live',
     logo: '/images/logos/wager.svg',
     logoAlt: 'Wager logo',
     image: '/images/work/wager.webp',

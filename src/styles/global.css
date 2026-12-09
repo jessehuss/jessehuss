@@ -78,6 +78,19 @@ a {
   text-underline-offset: 0.18em;
 }
 
+a[href],
+button,
+[role='button'],
+summary,
+label[for],
+select,
+input[type='submit'],
+input[type='button'],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: pointer;
+}
+
 a:hover {
   color: var(--accent-hover);
 }
