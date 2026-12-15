@@ -24,7 +24,7 @@ export const site = {
   // EDIT: about blurb (used on home + about). Lethbridge is public on hussconsultinggroup.com.
   bio: `I'm Jesse — a builder based in Lethbridge, Alberta. I make tools people actually use, and through Huss Consulting Group I help local businesses get websites and software that match the way they work.`,
   // EDIT: about page extended paragraph
-  aboutExtended: `Lately I have been shipping my own apps: Cake & Beer for my soccer club, Wager for my golf group, SundayStack for our Sunday poker game, Ours for household records, and ScriptureShelf for Bible reading. Through Huss Consulting Group I build the same kind of software for businesses. I care about clear products, honest scope, and software that stays maintainable after launch.`,
+  aboutExtended: `Lately I have been shipping my own apps: Cake & Beer for my soccer club, Wager for my golf group, SundayStack for our Sunday poker game, Ours for household records, ScriptureShelf for Bible reading, and dataBASED for checking Christian teaching against Scripture. Through Huss Consulting Group I build the same kind of software for businesses. I care about clear products, honest scope, and software that stays maintainable after launch.`,
   // EDIT: one generic line about earlier work. No client or product names.
   background: `Before founding Huss Consulting Group, I spent about eight years doing contract software development on SaaS and agriculture products.`,
   nav: [
@@ -143,6 +143,23 @@ export const projects: Project[] = [
     image: '/images/work/scriptureshelf-shot.webp',
     imageAlt: 'ScriptureShelf bookshelf showing Bible books filling as chapters are marked read',
     accent: '#2f4b3a',
+  },
+  {
+    id: 'databased',
+    name: 'dataBASED',
+    // EDIT
+    summary: 'A reference site that tests Christian teachers and ministry leaders against historic biblical orthodoxy, with a sourced case file for every record.',
+    // EDIT
+    description:
+      'dataBASED is a reference site that evaluates Christian pastors, teachers, evangelists and ministry leaders against historic biblical orthodoxy and the biblical qualifications for those who lead and teach. Every record has a Based Meter score from 0 to 100, a verdict (Based, Caution, Not Based or Heretical), a confidence level and a sourced case file. You can search the scoreboard by name or filter it by verdict. A small group of signed-in editors adds and updates records, and every change is kept in a public change log. The About page sets out the standard, the nine evaluation categories and the research rules. It installs to the home screen like an app.',
+    href: 'https://thedatabased.com',
+    status: 'live',
+    statusLabel: 'Live',
+    logo: '/images/logos/databased.png',
+    logoAlt: 'dataBASED logo',
+    image: '/images/work/databased.webp',
+    imageAlt: 'dataBASED scoreboard home page with a search box and the count of records by verdict',
+    accent: '#12110e',
   },
   {
     id: 'hcg',
