@@ -58,6 +58,23 @@ const PRIVATE_LABEL = 'Private app, invite-only';
 
 export const projects: Project[] = [
   {
+    id: 'hcg',
+    name: 'Huss Consulting Group',
+    // EDIT
+    summary: 'Websites, applications, and custom software for businesses, founded in Lethbridge, Alberta.',
+    // EDIT
+    description:
+      'Huss Consulting Group is my consulting practice: websites, applications, automation, and custom software built around how a business actually works. The HCG site has services and selected work.',
+    href: 'https://hussconsultinggroup.com',
+    status: 'live',
+    statusLabel: 'Live',
+    logo: '/images/logos/hcg-mark.svg',
+    logoAlt: 'Huss Consulting Group mark',
+    image: '/images/work/hcg.webp',
+    imageAlt: 'Huss Consulting Group website homepage',
+    accent: '#17150F',
+  },
+  {
     id: 'cake-and-beer',
     name: 'Cake & Beer',
     // EDIT
@@ -73,6 +90,40 @@ export const projects: Project[] = [
     image: '/images/work/cake-and-beer.webp',
     imageAlt: 'Cake & Beer public team page with the next game and upcoming schedule, using demo data',
     accent: '#2f3a3a',
+  },
+  {
+    id: 'scriptureshelf',
+    name: 'ScriptureShelf',
+    // EDIT
+    summary: 'A quiet Bible reading tracker: mark chapters and watch a shelf of all 66 books fill.',
+    // EDIT
+    description:
+      'ScriptureShelf is a free reading tracker built around a visual bookshelf of the whole Bible. Mark chapters as you go, start new read-throughs without losing your history, keep reading notes, earn achievements, and encourage friends who read alongside you.',
+    href: 'https://scriptureshelf.com',
+    status: 'live',
+    statusLabel: 'Live',
+    logo: '/images/logos/scriptureshelf.svg',
+    logoAlt: 'ScriptureShelf logo',
+    image: '/images/work/scriptureshelf-shot.webp',
+    imageAlt: 'ScriptureShelf bookshelf showing Bible books filling as chapters are marked read',
+    accent: '#2f4b3a',
+  },
+  {
+    id: 'databased',
+    name: 'dataBASED',
+    // EDIT
+    summary: 'A reference site that tests Christian teachers and ministry leaders against historic biblical orthodoxy, with a sourced case file for every record.',
+    // EDIT
+    description:
+      'dataBASED is a reference site that evaluates Christian pastors, teachers, evangelists and ministry leaders against historic biblical orthodoxy and the biblical qualifications for those who lead and teach. Every record has a Based Meter score from 0 to 100, a verdict (Based, Caution, Not Based or Heretical), a confidence level and a sourced case file. You can search the scoreboard by name or filter it by verdict. A small group of signed-in editors adds and updates records, and every change is kept in a public change log. The About page sets out the standard, the nine evaluation categories and the research rules. It installs to the home screen like an app.',
+    href: 'https://thedatabased.com',
+    status: 'live',
+    statusLabel: 'Live',
+    logo: '/images/logos/databased.png',
+    logoAlt: 'dataBASED logo',
+    image: '/images/work/databased-v2.webp',
+    imageAlt: 'dataBASED scoreboard ranking leaders by Based Meter score and verdict, with an open case file showing a score, verdict and confidence level',
+    accent: '#12110e',
   },
   {
     id: 'wager',
@@ -126,56 +177,5 @@ export const projects: Project[] = [
     image: '/images/work/ours.webp',
     imageAlt: 'Ours vault home and people screens on a phone, using a fictional household',
     accent: '#E8604C',
-  },
-  {
-    id: 'scriptureshelf',
-    name: 'ScriptureShelf',
-    // EDIT
-    summary: 'A quiet Bible reading tracker: mark chapters and watch a shelf of all 66 books fill.',
-    // EDIT
-    description:
-      'ScriptureShelf is a free reading tracker built around a visual bookshelf of the whole Bible. Mark chapters as you go, start new read-throughs without losing your history, keep reading notes, earn achievements, and encourage friends who read alongside you.',
-    href: 'https://scriptureshelf.com',
-    status: 'live',
-    statusLabel: 'Live',
-    logo: '/images/logos/scriptureshelf.svg',
-    logoAlt: 'ScriptureShelf logo',
-    image: '/images/work/scriptureshelf-shot.webp',
-    imageAlt: 'ScriptureShelf bookshelf showing Bible books filling as chapters are marked read',
-    accent: '#2f4b3a',
-  },
-  {
-    id: 'databased',
-    name: 'dataBASED',
-    // EDIT
-    summary: 'A reference site that tests Christian teachers and ministry leaders against historic biblical orthodoxy, with a sourced case file for every record.',
-    // EDIT
-    description:
-      'dataBASED is a reference site that evaluates Christian pastors, teachers, evangelists and ministry leaders against historic biblical orthodoxy and the biblical qualifications for those who lead and teach. Every record has a Based Meter score from 0 to 100, a verdict (Based, Caution, Not Based or Heretical), a confidence level and a sourced case file. You can search the scoreboard by name or filter it by verdict. A small group of signed-in editors adds and updates records, and every change is kept in a public change log. The About page sets out the standard, the nine evaluation categories and the research rules. It installs to the home screen like an app.',
-    href: 'https://thedatabased.com',
-    status: 'live',
-    statusLabel: 'Live',
-    logo: '/images/logos/databased.png',
-    logoAlt: 'dataBASED logo',
-    image: '/images/work/databased.webp',
-    imageAlt: 'dataBASED scoreboard home page with a search box and the count of records by verdict',
-    accent: '#12110e',
-  },
-  {
-    id: 'hcg',
-    name: 'Huss Consulting Group',
-    // EDIT
-    summary: 'Websites, applications, and custom software for businesses, founded in Lethbridge, Alberta.',
-    // EDIT
-    description:
-      'Huss Consulting Group is my consulting practice: websites, applications, automation, and custom software built around how a business actually works. The HCG site has services and selected work.',
-    href: 'https://hussconsultinggroup.com',
-    status: 'live',
-    statusLabel: 'Live',
-    logo: '/images/logos/hcg-mark.svg',
-    logoAlt: 'Huss Consulting Group mark',
-    image: '/images/work/hcg.webp',
-    imageAlt: 'Huss Consulting Group website homepage',
-    accent: '#17150F',
   },
 ];
