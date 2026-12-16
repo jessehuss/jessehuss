@@ -189,13 +189,15 @@ var bf=$('#btnFounder'), bibEl=$('.bib');
 bf.addEventListener('click',function(){ var on=!bibEl.classList.contains('founder'); bibEl.classList.toggle('founder',on); bf.setAttribute('aria-pressed',on); bf.textContent=on?'Hide founders badge':'Show founders badge'; });
 if(qs.get('founder')==='1') bf.click();
 
-/* ---------- Sticky Register button (phone): shows once the hero CTA scrolls away, hides at the form ---------- */
+/* ---------- Sticky Register button (phone): shows once the hero CTA scrolls away, hides while the form is on screen ---------- */
 (function(){
-  var btn=$('#stickyReg'), cta=$('.cta-row'), reg=$('#register'); if(!btn||!window.IntersectionObserver) return;
-  var ctaVis=true, regVis=false;
-  function upd(){ var show=!ctaVis&&!regVis; btn.classList.toggle('show',show); btn.setAttribute('aria-hidden',show?'false':'true'); btn.tabIndex=show?0:-1; }
-  new IntersectionObserver(function(e){ ctaVis=e[0].isIntersecting; upd(); }).observe(cta);
-  new IntersectionObserver(function(e){ regVis=e[0].isIntersecting; upd(); },{rootMargin:'0px 0px -30% 0px'}).observe(reg);
+  var btn=$('#stickyReg'), cta=$('.cta-row'), reg=$('#register'); if(!btn||!cta||!reg) return;
+  var ticking=false;
+  function upd(){ ticking=false; var vh=window.innerHeight, c=cta.getBoundingClientRect(), r=reg.getBoundingClientRect();
+    var ctaVis=c.bottom>0&&c.top<vh, regVis=r.top<vh*0.7&&r.bottom>vh*0.3, show=!ctaVis&&!regVis;
+    btn.classList.toggle('show',show); btn.setAttribute('aria-hidden',show?'false':'true'); btn.tabIndex=show?0:-1; }
+  function q(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }
+  window.addEventListener('scroll',q,{passive:true}); window.addEventListener('resize',q); upd();
 })();
 
 /* ---------- Registration form (mockup: local only) ---------- */
