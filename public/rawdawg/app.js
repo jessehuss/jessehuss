@@ -41,7 +41,7 @@ var N=720, PTS=[], NRM=[];
   }
 })();
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-var LP=[]; (function(){var r=rng(4747);for(var k=0;k<=LAPS;k++)LP.push({b:(r()-.5)*22,a:3+r()*6,ph:r(),f:2+Math.floor(r()*3)});})();
+var LP=[]; (function(){var r=rng(4747);for(var k=0;k<=LAPS;k++)LP.push({b:(r()-.5)*30,a:4+r()*9,ph:r(),f:2+Math.floor(r()*3)});})();
 function sstep(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 function at(u){
   if(u<0)u=0; if(u>LAPS)u=LAPS;
@@ -60,7 +60,7 @@ function strokeLap(ctx,k,steps){
 
 /* ---------- Lap-snake animation ---------- */
 var cv=$('#lapCanvas'), ctx=cv.getContext('2d');
-var W=800,H=520, dpr=1;
+var W=600,H=880, dpr=1;
 function size(){
   var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
@@ -146,42 +146,49 @@ btnSpeed.addEventListener('click',function(){ speed=speed===1?4:1; btnSpeed.text
 $('#btnSkip').addEventListener('click',function(){ $('#rmNote').hidden=true; u=37;doneHold=0; size(); if(!playing)play(); });
 
 /* ---------- Finish card + mini card (47-lap scribble) ---------- */
-function scribble(canvas,pad,glow){
+var GEO={"PARK":"M-300 -300H165L175 58L430 62L770 778L-300 908Z","ROAD":"M-300 911L900 772","PATHS":["M125 -20L150 60L118 150","M640 -50L381 50L375 97L360 295L349 410L332 775L344 900"],"houses":[[182,8,44,38],[236,8,44,38],[290,8,44,38],[344,8,44,38],[398,8,44,38],[490.24581005586595,92,62,40],[517.7877094972067,150,62,40],[545.3296089385475,208,62,40],[572.8715083798883,266,62,40],[600.413407821229,324,62,40],[627.9553072625698,382,62,40],[655.4972067039106,440,62,40],[683.0391061452514,498,62,40],[710.5810055865921,556,62,40],[738.122905027933,614,62,40],[765.6648044692738,672,62,40]]};
+function scribble(canvas,pad,glow,top,bot){
   var r=canvas.getBoundingClientRect(); if(!r.width) return;
+  top=top||0; bot=bot||0;
   var d=Math.min(window.devicePixelRatio||1,2); canvas.width=Math.round(r.width*d); canvas.height=Math.round(r.height*d);
-  var c=canvas.getContext('2d'), cw=canvas.width, ch=canvas.height;
-  var bx0=130,bx1=730,by0=82,by1=458, sc=Math.min((cw-pad*2*d)/(bx1-bx0),(ch-pad*2*d)/(by1-by0));
-  var tx=(cw-(bx1-bx0)*sc)/2-bx0*sc, ty=(ch-(by1-by0)*sc)/2-by0*sc;
+  var c=canvas.getContext('2d'), cw=canvas.width, ch=canvas.height, y0=ch*top, y1=ch*(1-bot), ah=y1-y0;
+  var bx0=70,bx1=515,by0=115,by1=785, sc=Math.min((cw-pad*2*d)/(bx1-bx0),(ah-pad*2*d)/(by1-by0));
+  var tx=(cw-(bx1-bx0)*sc)/2-bx0*sc, ty=y0+(ah-(by1-by0)*sc)/2-by0*sc;
   c.fillStyle='#0d0f10'; c.fillRect(0,0,cw,ch);
   c.setTransform(sc,0,0,sc,tx,ty);
-  /* streets + park */
-  c.strokeStyle='#1a1f23'; c.lineWidth=14; c.lineCap='round';
-  [[-60,40,820,10],[-60,520,820,535],[40,-40,20,560],[790,-40,810,560]].forEach(function(l){c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();});
-  c.fillStyle='#122015'; c.strokeStyle='#1c3223'; c.lineWidth=2;
-  var P=new Path2D('M110 300 C80 170 190 62 330 56 C440 50 490 105 570 100 C720 90 770 200 745 305 C722 405 620 462 510 452 C445 446 420 482 330 482 C190 482 135 410 110 300Z'); c.fill(P); c.stroke(P);
+  /* park, houses, road, paths */
+  var P=new Path2D(GEO.PARK); c.fillStyle='#132017'; c.fill(P); c.strokeStyle='#1d3324'; c.lineWidth=2; c.stroke(P);
+  c.fillStyle='#181c1f'; c.strokeStyle='#262b30'; c.lineWidth=1.5;
+  GEO.houses.forEach(function(q){ c.fillRect(q[0],q[1],q[2],q[3]); c.strokeRect(q[0],q[1],q[2],q[3]); });
+  c.lineCap='butt'; c.strokeStyle='#262c31'; c.lineWidth=34; c.stroke(new Path2D(GEO.ROAD));
+  c.setLineDash([8,7]); c.strokeStyle='rgba(63,125,82,.7)'; c.lineWidth=4; GEO.PATHS.forEach(function(p){ c.stroke(new Path2D(p)); }); c.setLineDash([]);
   c.lineCap='round'; c.lineJoin='round';
-  if(glow){ c.strokeStyle='rgba(252,76,2,.07)'; c.lineWidth=8; for(var k=0;k<LAPS;k++) strokeLap(c,k,120); }
-  c.strokeStyle='rgba(255,110,30,.30)'; c.lineWidth=2.6; for(var k2=0;k2<LAPS;k2++) strokeLap(c,k2,120);
-  c.strokeStyle='rgba(255,170,90,.5)'; c.lineWidth=1; for(var k3=0;k3<LAPS;k3+=2) strokeLap(c,k3,120);
+  if(glow){ c.strokeStyle='rgba(252,76,2,.05)'; c.lineWidth=5; for(var k=0;k<LAPS;k++) strokeLap(c,k,140); }
+  c.strokeStyle='rgba(240,80,20,.6)'; c.lineWidth=1; for(var k2=0;k2<LAPS;k2++) strokeLap(c,k2,140);
   var h=at(LAPS-0.0001), s0=at(0);
   c.fillStyle='#fff'; c.beginPath(); c.arc(s0[0],s0[1],6,0,7); c.fill();
   c.save(); c.shadowColor='#FC4C02'; c.shadowBlur=16; c.fillStyle='#FC4C02'; c.strokeStyle='#fff'; c.lineWidth=3; c.beginPath(); c.arc(h[0],h[1],8.5,0,7); c.fill(); c.stroke(); c.restore();
 }
-function drawCards(){ scribble($('#cardCanvas'),8,true); scribble($('#miniCanvas'),14,true); }
+function drawCards(){ scribble($('#cardCanvas'),12,false,.14,.27); scribble($('#miniCanvas'),12,true); }
 drawCards();
 new ResizeObserver(drawCards).observe($('#cardCanvas'));
 new ResizeObserver(drawCards).observe($('#miniCanvas'));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawCards);
 
-var tn=$('#tryName'), tt=$('#tryTime'), cName=$('#cardName'), cTime=$('#cardTime'), cPace=$('#cardPace'), hint=$('#tryHint');
+var tn=$('#tryName'), tt=$('#tryTime'), cName=$('#cardName'), cTime=$('#cardTime'), cPace=$('#cardPace'), cDist=$('#cardDist'), hint=$('#tryHint');
+var HINT='Pace is worked out from 21.1 km. Leave it empty to see the Year 1 sample.';
+function sample(){ cDist.textContent='21.11 km'; cPace.innerHTML='6:24<small>/km</small>'; cTime.textContent='2h 15m'; }
 tn.addEventListener('input',function(){ var v=tn.value.trim().toUpperCase(); cName.textContent=v||'YOUR NAME'; });
 tt.addEventListener('input',function(){
-  var m=tt.value.trim().match(/^(\d{1,2}):([0-5]\d):([0-5]\d)$/);
-  if(!m){ cTime.textContent='--:--:--'; cPace.innerHTML='-:--<small>/km</small>'; hint.textContent=tt.value?'Use h:mm:ss, like 3:30:00.':'Pace is worked out from 21.1 km.'; return; }
+  var v=tt.value.trim(), m=v.match(/^(\d{1,2}):([0-5]\d):([0-5]\d)$/);
+  if(!m){ if(!v){ sample(); hint.textContent=HINT; } else hint.textContent='Use h:mm:ss, like 2:15:06.'; return; }
   var secs=(+m[1])*3600+(+m[2])*60+(+m[3]); if(!secs){ return; }
   var p=secs/KM, pm=Math.floor(p/60), ps=Math.round(p%60); if(ps===60){pm++;ps=0}
-  cTime.textContent=m[1]+':'+m[2]+':'+m[3]; cPace.innerHTML=pm+':'+String(ps).padStart(2,'0')+'<small>/km</small>'; hint.textContent='Pace is worked out from 21.1 km.';
+  cDist.textContent='21.1 km'; cTime.textContent=(+m[1])+'h '+(+m[2])+'m'; cPace.innerHTML=pm+':'+String(ps).padStart(2,'0')+'<small>/km</small>'; hint.textContent=HINT;
 });
+var bf=$('#btnFounder'), bibEl=$('.bib');
+bf.addEventListener('click',function(){ var on=!bibEl.classList.contains('founder'); bibEl.classList.toggle('founder',on); bf.setAttribute('aria-pressed',on); bf.textContent=on?'Hide founders badge':'Show founders badge'; });
+if(qs.get('founder')==='1') bf.click();
 
 /* ---------- Registration form (mockup: local only) ---------- */
 (function(){
