@@ -404,3 +404,31 @@ details p{padding:0 18px 18px;color:#d6d6d6;max-width:700px}
   .marquee-track{animation:none}
   *{transition:none!important}
 }
+
+/* v3: presented-by, finish panel, sponsors, sticky register */
+.presented{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:10px 14px 10px 0;text-decoration:none;border-top:2px solid #262626;cursor:pointer}
+.presented span{font:700 13px/1 var(--f-cond);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.presented img{height:34px;width:auto}
+.presented:hover img{opacity:.85}
+.finish-panel{margin-top:28px;background:radial-gradient(700px 400px at 85% 40%,rgba(252,76,2,.16),transparent 60%),#0a0a0a;color:#fff;border:3px solid #000;border-radius:var(--r);box-shadow:7px 7px 0 var(--pink);padding:44px 40px}
+.finish-panel .eyebrow{color:var(--pink)}
+.finish-panel h2{font-size:clamp(30px,3.8vw,46px)}
+.finish-panel .hl{background:none;color:var(--y);padding:0}
+.swag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot-hcg{text-decoration:none;cursor:pointer;gap:12px}
+.slot-hcg img{width:min(240px,90%);height:auto}
+.slot-hcg:hover{background:rgba(232,255,0,.1)}
+.slot-d{font:600 14px/1.2 var(--f-body);color:#cfcfcf}
+.sponsors .spons-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+.sticky-reg{display:none}
+@media (max-width:1020px){.sponsors .spons-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sponsors .spons-grid .slot-main{grid-column:1/-1}}
+@media (max-width:860px){
+  .finish-panel{padding:28px 18px}
+  .swag-grid{grid-template-columns:minmax(0,1fr)}
+  .sticky-reg{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:center;gap:10px;min-height:54px;background:var(--y);color:#000;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 var(--pink);font:800 20px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transform:translateY(140%);transition:transform .18s ease;touch-action:manipulation}
+  .sticky-reg span{font-size:14px;letter-spacing:.12em;background:#000;color:var(--y);padding:5px 8px;border-radius:6px}
+  .sticky-reg.show{transform:none}
+  .sticky-reg:active{transform:translateY(2px) scale(.98);transition:none}
+  .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:520px){.sponsors .spons-grid{grid-template-columns:minmax(0,1fr)}.presented img{height:26px}}

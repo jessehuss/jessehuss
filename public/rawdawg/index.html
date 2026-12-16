@@ -38,7 +38,6 @@
       <a href="#story">The story</a>
       <a href="#course">The course</a>
       <a href="#swag">What you get</a>
-      <a href="#extras">Extras</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-sm" href="#register">Register</a>
@@ -71,6 +70,7 @@
         <a class="btn btn-lg" href="#register">Register for a spot</a>
         <a class="btn btn-ghost btn-lg" href="#course">Watch the 47 laps</a>
       </div>
+      <a class="presented" href="https://hussconsultinggroup.com" target="_blank" rel="noopener"><span>Presented by</span><img src="img/hcg-lockup-reversed.svg" width="270" height="64" alt="Huss Consulting Group"></a>
     </div>
     <div class="hero-art">
       <div class="dog-frame">
@@ -151,13 +151,16 @@
 
       <aside class="map-side">
         <div class="card side-card">
-          <h3>Course facts</h3>
+          <h3>Race details</h3>
           <ul class="facts">
             <li><svg class="ic"><use href="#i-flag"/></svg><span><b>Start / finish</b> in the same spot. Obviously.</span></li>
-            <li><svg class="ic"><use href="#i-count"/></svg><span><b>Working number: 47 laps</b> for 21.1 km. The loop is being re-measured, so the lap count may change.</span></li>
-            <li><svg class="ic"><use href="#i-cup"/></svg><span><b>One pit stop</b> aid table, passed every single lap.</span></li>
+            <li><svg class="ic"><use href="#i-count"/></svg><span><b>47 laps</b> for 21.1 km (working number; the loop is being re-measured).</span></li>
             <li><svg class="ic"><use href="#i-family"/></svg><span><b>Walkers welcome.</b> No cutoff.</span></li>
-            <li><svg class="ic"><use href="#i-stopwatch"/></svg><span><b>Year 1 reference run:</b> 21.11 km, 6:24 /km, 2h 15m.</span></li>
+            <li><svg class="ic"><use href="#i-stopwatch"/></svg><span><b>Timed, with a leaderboard.</b> Props for every finisher.</span></li>
+            <li><svg class="ic"><use href="#i-cup"/></svg><span><b>Pit stop</b> aid table, passed every lap.</span></li>
+            <li><svg class="ic"><use href="#i-family"/></svg><span><b>One-lap fun run</b> for family and spectators. Doesn't use any of the 25 spots.</span></li>
+            <li><svg class="ic"><use href="#i-beer"/></svg><span><b>Post-race hangout.</b> Sit down. Tell everyone it was easy.</span></li>
+            <li><svg class="ic"><use href="#i-badge"/></svg><span><b>Year 1 reference run:</b> 21.11 km, 6:24 /km, 2h 15m.</span></li>
           </ul>
           <p class="souls"><span class="sticker sticker-pink">Lap 38 is where souls go to die.</span></p>
         </div>
@@ -177,7 +180,7 @@
   <div class="wrap">
     <p class="eyebrow">What you get</p>
     <h2 id="swag-h">Suffer now. <span class="hl">Look great</span> doing it.</h2>
-    <p class="sec-lead">Everything below is the plan. Year 1's designs are shown, and the 2027 edition is still being worked out.</p>
+    <p class="sec-lead">A shirt, a custom bib and a finish card worth posting. Year 1's designs are shown; the 2027 edition is still being worked out.</p>
     <div class="swag-grid">
       <article class="card swag-card swag-shirt">
         <h3><svg class="ic"><use href="#i-shirt"/></svg> The shirt</h3>
@@ -212,18 +215,10 @@
         <button class="btn btn-ghost btn-sm bib-toggle" type="button" id="btnFounder" aria-pressed="false">Show founders badge</button>
       </article>
       
-      <article class="card swag-card swag-finish">
-        <h3><svg class="ic"><use href="#i-share"/></svg> Your finish card</h3>
-        <div class="mini-card" aria-hidden="true"><canvas id="miniCanvas"></canvas></div>
-        <p>Your 47 laps, scribbled onto a map, ready to post. <a class="link" href="#finish">See the full card</a></p>
-      </article>
+      
     </div>
-  </div>
-</section>
-
-<!-- 5. FINISH CARD -->
-<section class="sec finish" id="finish" aria-labelledby="finish-h">
-  <div class="wrap finish-grid">
+    <div class="finish-panel" id="finish" aria-labelledby="finish-h">
+  <div class="finish-grid">
     <div class="finish-copy">
       <p class="eyebrow">The finish card</p>
       <h2 id="finish-h">Prove you went in circles. <span class="hl">Beautifully.</span></h2>
@@ -257,29 +252,15 @@
       <p class="try-hint" id="tryHint">Pace is worked out from 21.1 km. Leave it empty to see the Year 1 sample.</p>
     </form>
   </div>
-</section>
-
-<!-- 6. AWARDS & EXTRAS -->
-<section class="sec extras" id="extras" aria-labelledby="extras-h">
-  <div class="wrap">
-    <p class="eyebrow">Extras</p>
-    <h2 id="extras-h">Props for <span class="hl">everyone who finishes.</span></h2>
-    <p class="sec-lead">It is timed and there is a leaderboard, because some of you cannot help yourselves. But finishing is the point. Here is what is planned so far, plus one maybe.</p>
-    <div class="extras-grid">
-      
-      <article class="card xcard"><span class="tag">Planned</span><svg class="ic xic"><use href="#i-stopwatch"/></svg><h3>Timed leaderboard</h3><p>Every runner gets a time and a spot on the board. Props for finishing, whatever the number says.</p></article>
-      
-      <article class="card xcard"><span class="tag">Planned</span><svg class="ic xic"><use href="#i-cup"/></svg><h3>The pit stop</h3><p>One aid table, passed every lap. You will get to know it well.</p></article>
-      <article class="card xcard"><span class="tag">Planned</span><svg class="ic xic"><use href="#i-family"/></svg><h3>One-lap fun run</h3><p>Family and spectators can run a single lap. It does not use up any of the 25 race spots.</p></article>
-      <article class="card xcard"><span class="tag">Planned</span><svg class="ic xic"><use href="#i-beer"/></svg><h3>Post-race hangout</h3><p>Sit down. Stop moving. Tell everyone it was easy.</p></article>
-      <article class="card xcard"><span class="tag">Planned</span><svg class="ic xic"><use href="#i-badge"/></svg><h3>Founders badge</h3><p>The three originals get a badge on their custom bibs. Respect the elders.</p></article>
-      <article class="card xcard xmaybe"><span class="tag tag-maybe">Maybe</span><svg class="ic xic"><use href="#i-count"/></svg><h3>Live lap counter</h3><p>A live count and leaderboard on race day. It sounds great. It might also be a lot for 25 people. Not committed yet.</p></article>
-    </div>
-    <p class="tiny later">Medals and awards: on the to-do list. Coming later.</p>
+</div>
   </div>
 </section>
 
-<!-- 7. REGISTER -->
+
+
+
+
+<!-- 5. REGISTER -->
 <section class="sec register" id="register" aria-labelledby="reg-h">
   <div class="wrap reg-grid">
     <div class="reg-copy">
@@ -330,22 +311,22 @@
   </div>
 </section>
 
-<!-- 8. SPONSORS -->
+<!-- 6. SPONSORS -->
 <section class="sec sponsors" id="sponsors" aria-labelledby="spons-h">
   <div class="wrap">
     <p class="eyebrow">Sponsors</p>
-    <h2 id="spons-h">Brought to you by <span class="hl">nobody yet.</span></h2>
+    <h2 id="spons-h">Presented by <span class="hl">Huss Consulting Group.</span></h2>
     <div class="spons-grid">
-      <div class="slot slot-main"><span class="slot-k">Presenting sponsor</span><b>TBD</b></div>
+      <a class="slot slot-main slot-hcg" href="https://hussconsultinggroup.com" target="_blank" rel="noopener"><span class="slot-k">Presenting sponsor</span><img src="img/hcg-lockup-reversed.svg" width="270" height="64" alt="Huss Consulting Group"><span class="slot-d">Software consultancy</span></a>
       <div class="slot"><span class="slot-k">Sponsor</span><b>Your logo here</b></div>
       <div class="slot"><span class="slot-k">Sponsor</span><b>Your logo here</b></div>
       <div class="slot"><span class="slot-k">Sponsor</span><b>Your logo here</b></div>
     </div>
-    <p class="tiny center">No sponsors are confirmed. Sponsor details will show up here once there are some.</p>
+    <p class="tiny center">More sponsor spots are open.</p>
   </div>
 </section>
 
-<!-- 9. FAQ -->
+<!-- 7. FAQ -->
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-wrap">
     <p class="eyebrow">FAQ</p>
@@ -371,12 +352,14 @@
     <img src="img/logo-white.webp" width="1120" height="894" alt="The Raw Dawg Half Marathon" class="foot-logo">
     <div class="foot-text">
       <p><b>The Raw Dawg Half Marathon</b><br>Keystone Park, Lethbridge, Alberta &middot; Summer 2027, date TBD</p>
+      <p class="tiny">Presented by <a class="link" href="https://hussconsultinggroup.com" target="_blank" rel="noopener">Huss Consulting Group</a>.</p>
       <p class="tiny">Mockup for review. Not a live event page yet. Will live at jessehuss.com/rawdawg until it gets its own domain.</p>
     </div>
     <a class="btn btn-ghost btn-sm" href="#top">Back to top</a>
   </div>
 </footer>
 
+<a class="sticky-reg" id="stickyReg" href="#register" aria-hidden="true" tabindex="-1">Register <span>25 spots</span></a>
 <script src="app.js"></script>
 </body>
 </html>

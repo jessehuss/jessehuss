@@ -169,10 +169,9 @@ function scribble(canvas,pad,glow,top,bot){
   c.fillStyle='#fff'; c.beginPath(); c.arc(s0[0],s0[1],6,0,7); c.fill();
   c.save(); c.shadowColor='#FC4C02'; c.shadowBlur=16; c.fillStyle='#FC4C02'; c.strokeStyle='#fff'; c.lineWidth=3; c.beginPath(); c.arc(h[0],h[1],8.5,0,7); c.fill(); c.stroke(); c.restore();
 }
-function drawCards(){ scribble($('#cardCanvas'),12,false,.14,.27); scribble($('#miniCanvas'),12,true); }
+function drawCards(){ scribble($('#cardCanvas'),12,false,.14,.27); }
 drawCards();
 new ResizeObserver(drawCards).observe($('#cardCanvas'));
-new ResizeObserver(drawCards).observe($('#miniCanvas'));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(drawCards);
 
 var tn=$('#tryName'), tt=$('#tryTime'), cName=$('#cardName'), cTime=$('#cardTime'), cPace=$('#cardPace'), cDist=$('#cardDist'), hint=$('#tryHint');
@@ -189,6 +188,15 @@ tt.addEventListener('input',function(){
 var bf=$('#btnFounder'), bibEl=$('.bib');
 bf.addEventListener('click',function(){ var on=!bibEl.classList.contains('founder'); bibEl.classList.toggle('founder',on); bf.setAttribute('aria-pressed',on); bf.textContent=on?'Hide founders badge':'Show founders badge'; });
 if(qs.get('founder')==='1') bf.click();
+
+/* ---------- Sticky Register button (phone): shows once the hero CTA scrolls away, hides at the form ---------- */
+(function(){
+  var btn=$('#stickyReg'), cta=$('.cta-row'), reg=$('#register'); if(!btn||!window.IntersectionObserver) return;
+  var ctaVis=true, regVis=false;
+  function upd(){ var show=!ctaVis&&!regVis; btn.classList.toggle('show',show); btn.setAttribute('aria-hidden',show?'false':'true'); btn.tabIndex=show?0:-1; }
+  new IntersectionObserver(function(e){ ctaVis=e[0].isIntersecting; upd(); }).observe(cta);
+  new IntersectionObserver(function(e){ regVis=e[0].isIntersecting; upd(); },{rootMargin:'0px 0px -30% 0px'}).observe(reg);
+})();
 
 /* ---------- Registration form (mockup: local only) ---------- */
 (function(){
